@@ -67,6 +67,8 @@ def fetch_language_totals(repos: list[dict]) -> list[tuple[str, int]]:
             continue
         langs = github_get(lang_url)
         for lang, bytes_count in langs.items():
+            if lang == "JavaScript":
+                continue
             totals[lang] = totals.get(lang, 0) + int(bytes_count)
     return sorted(totals.items(), key=lambda x: x[1], reverse=True)
 
@@ -158,7 +160,9 @@ def build_star_svg(repos: list[dict], user: dict, username: str) -> str:
         for idx, repo in enumerate(display_repos):
             name = repo.get("name", "")
             stars = repo.get("stargazers_count", 0)
-            lang = repo.get("language") or "Other"
+            lang = repo.get("language") or "Project"
+            if lang == "JavaScript":
+                lang = "AI Tooling"
             y = header_h + idx * row_h
             grad_id = f"g{idx % len(bar_grads)}"
             bar_w = max(8, int((stars / max_stars) * bar_max_w)) if stars > 0 else 4

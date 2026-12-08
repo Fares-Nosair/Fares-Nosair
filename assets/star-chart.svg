@@ -42,12 +42,12 @@
   <text x="738" y="54" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="10.5">Followers</text>
   <line x1="30" y1="82" x2="790" y2="82" stroke="#21262d" stroke-width="1"/>
   <text x="30" y="130" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13.5" font-weight="600">opencode-agentrouter-sup...</text>
-  <text x="30" y="145" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">JavaScript</text>
+  <text x="30" y="145" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">AI Tooling</text>
   <rect x="285" y="122" width="375" height="16" rx="8" fill="#21262d"/>
   <rect x="285" y="122" width="375" height="16" rx="8" fill="url(#g0)"/>
   <text x="676" y="135" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="600">★ 32 <tspan fill="#8b949e" font-size="11.5">(94%)</tspan></text>
   <text x="30" y="174" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13.5" font-weight="600">opencode-model-manager</text>
-  <text x="30" y="189" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">JavaScript</text>
+  <text x="30" y="189" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">AI Tooling</text>
   <rect x="285" y="166" width="375" height="16" rx="8" fill="#21262d"/>
   <rect x="285" y="166" width="11" height="16" rx="8" fill="url(#g1)"/>
   <text x="676" y="179" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="600">★ 1 <tspan fill="#8b949e" font-size="11.5">(3%)</tspan></text>
@@ -57,9 +57,9 @@
   <rect x="285" y="210" width="11" height="16" rx="8" fill="url(#g2)"/>
   <text x="676" y="223" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="600">★ 1 <tspan fill="#8b949e" font-size="11.5">(3%)</tspan></text>
   <text x="30" y="262" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13.5" font-weight="600">Fares-Nosair</text>
-  <text x="30" y="277" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">Other</text>
+  <text x="30" y="277" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">Project</text>
   <rect x="285" y="254" width="375" height="16" rx="8" fill="#21262d"/>
   <rect x="285" y="254" width="4" height="16" rx="8" fill="url(#g3)"/>
   <text x="676" y="267" fill="#e6edf3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="600">★ 0 <tspan fill="#8b949e" font-size="11.5">(0%)</tspan></text>
-  <text x="790" y="312" text-anchor="end" fill="#6e7681" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">Auto-updated via GitHub Actions • 2026-12-08 16:35 UTC</text>
+  <text x="790" y="312" text-anchor="end" fill="#6e7681" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">Auto-updated via GitHub Actions • 2026-12-08 16:40 UTC</text>
 </svg>

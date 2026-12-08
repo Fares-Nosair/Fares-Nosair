@@ -41,10 +41,10 @@
 
 ### 🚀 Featured Open-Source Projects
 
-| Repository | What It Does | Stack | Stars |
+| Repository | What It Does | Focus | Stars |
 | :--- | :--- | :---: | :---: |
-| [**opencode-agentrouter-support**](https://github.com/Fares-Nosair/opencode-agentrouter-support) | Use AgentRouter models seamlessly inside OpenCode | `JavaScript` | ![Stars](https://img.shields.io/github/stars/Fares-Nosair/opencode-agentrouter-support?style=flat-square&color=38bdf8) |
-| [**opencode-model-manager**](https://github.com/Fares-Nosair/opencode-model-manager) | Local Windows dashboard to add OpenCode providers & register models directly | `JavaScript` | ![Stars](https://img.shields.io/github/stars/Fares-Nosair/opencode-model-manager?style=flat-square&color=818cf8) |
+| [**opencode-agentrouter-support**](https://github.com/Fares-Nosair/opencode-agentrouter-support) | Use AgentRouter models seamlessly inside OpenCode | `AI Tooling` | ![Stars](https://img.shields.io/github/stars/Fares-Nosair/opencode-agentrouter-support?style=flat-square&color=38bdf8) |
+| [**opencode-model-manager**](https://github.com/Fares-Nosair/opencode-model-manager) | Local Windows dashboard to add OpenCode providers & register models directly | `AI Tooling` | ![Stars](https://img.shields.io/github/stars/Fares-Nosair/opencode-model-manager?style=flat-square&color=818cf8) |
 | [**color-trigger**](https://github.com/Fares-Nosair/color-trigger) | Color-based screen detection & automation tool with real-time debug visualization | `Python` | ![Stars](https://img.shields.io/github/stars/Fares-Nosair/color-trigger?style=flat-square&color=34d399) |
 
 ---
@@ -55,7 +55,6 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
 ![Tableau](https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
