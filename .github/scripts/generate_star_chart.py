@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 USERNAME = os.environ.get("GITHUB_REPOSITORY_OWNER", "Fares-Nosair")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 STAR_OUTPUT_PATH = os.path.join("assets", "star-chart.svg")
-LANG_OUTPUT_PATH = os.path.join("assets", "lang-chart.svg")
+ACTIVITY_OUTPUT_PATH = os.path.join("assets", "activity-chart.svg")
 
 LANG_COLORS = {
     "Python": "#3572A5",
@@ -242,15 +242,146 @@ def build_lang_svg(lang_totals: list[tuple[str, int]], username: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def fetch_contributions(username: str) -> tuple[int, list[tuple[str, int]]]:
+    """Fetch yearly total and last 30 days of contributions via GitHub GraphQL API."""
+    if not TOKEN:
+        return 0, []
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays {
+                date
+                contributionCount
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {TOKEN}",
+            "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "fares-profile-telemetry",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    total_year = int(cal.get("totalContributions", 0))
+    days = [
+        (d["date"], int(d["contributionCount"]))
+        for w in cal.get("weeks", [])
+        for d in w.get("contributionDays", [])
+    ]
+    return total_year, days[-30:]
+
+
+def build_activity_svg(total_year: int, days: list[tuple[str, int]], username: str) -> str:
+    """Build a dark-mode 30-day contribution activity area chart SVG."""
+    width = 820
+    height = 280
+    pad_l, pad_r = 56, 30
+    pad_t, pad_b = 74, 48
+    plot_w = width - pad_l - pad_r
+    plot_h = height - pad_t - pad_b
+
+    if not days:
+        days = [(datetime.now(timezone.utc).strftime("%Y-%m-%d"), 0)]
+
+    total_30d = sum(c for _, c in days)
+    max_c = max((c for _, c in days), default=1)
+    y_max = max(4, ((max_c + 3) // 4) * 4)
+
+    n = len(days)
+    pts: list[tuple[float, float, str, int]] = []
+    for i, (date_str, count) in enumerate(days):
+        x = pad_l + (i / max(n - 1, 1)) * plot_w
+        y = pad_t + plot_h - (count / y_max) * plot_h
+        pts.append((x, y, date_str, count))
+
+    line_d = " ".join(f"{'M' if i == 0 else 'L'} {x:.1f} {y:.1f}" for i, (x, y, _, _) in enumerate(pts))
+    area_d = (
+        f"M {pts[0][0]:.1f} {pad_t + plot_h:.1f} "
+        + " ".join(f"L {x:.1f} {y:.1f}" for x, y, _, _ in pts)
+        + f" L {pts[-1][0]:.1f} {pad_t + plot_h:.1f} Z"
+    )
+    updated_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="30-Day Contribution Activity for {escape(username)}">',
+        "  <defs>",
+        '    <linearGradient id="actBg" x1="0%" y1="0%" x2="100%" y2="100%">',
+        '      <stop offset="0%" stop-color="#0d1117"/>',
+        '      <stop offset="100%" stop-color="#161b22"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="areaFill" x1="0%" y1="0%" x2="0%" y2="100%">',
+        '      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42"/>',
+        '      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.02"/>',
+        "    </linearGradient>",
+        '    <linearGradient id="lineStroke" x1="0%" y1="0%" x2="100%" y2="0%">',
+        '      <stop offset="0%" stop-color="#38BDF8"/>',
+        '      <stop offset="100%" stop-color="#818CF8"/>',
+        "    </linearGradient>",
+        "  </defs>",
+        f'  <rect width="{width}" height="{height}" rx="14" fill="url(#actBg)" stroke="#30363d" stroke-width="1.2"/>',
+        f'  <text x="30" y="34" fill="#f0f6fc" font-family="Segoe UI, Ubuntu, sans-serif" font-size="18" font-weight="700">Contribution Activity (Last 30 Days)</text>',
+        f'  <text x="30" y="53" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12">{total_30d} contributions in the last 30 days • {total_year} in the past year</text>',
+    ]
+
+    for step in range(5):
+        val = int(y_max * step / 4)
+        gy = pad_t + plot_h - (step / 4) * plot_h
+        lines.extend([
+            f'  <line x1="{pad_l}" y1="{gy:.1f}" x2="{width - pad_r}" y2="{gy:.1f}" stroke="#21262d" stroke-width="1"/>',
+            f'  <text x="{pad_l - 10}" y="{gy + 4:.1f}" text-anchor="end" fill="#6e7681" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">{val}</text>',
+        ])
+
+    lines.extend([
+        f'  <path d="{area_d}" fill="url(#areaFill)"/>',
+        f'  <path d="{line_d}" fill="none" stroke="url(#lineStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    ])
+
+    for i, (x, y, date_str, count) in enumerate(pts):
+        if count > 0:
+            lines.append(
+                f'  <circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="#f0f6fc" stroke="#38BDF8" stroke-width="1.8"/>'
+            )
+        if i in (0, n // 3, (2 * n) // 3, n - 1):
+            label = date_str[5:]
+            lines.append(
+                f'  <text x="{x:.1f}" y="{pad_t + plot_h + 20}" text-anchor="middle" fill="#8b949e" font-family="Segoe UI, Ubuntu, sans-serif" font-size="11">{escape(label)}</text>'
+            )
+
+    lines.append(
+        f'  <text x="{width - pad_r}" y="{height - 10}" text-anchor="end" fill="#6e7681" font-family="Segoe UI, Ubuntu, sans-serif" font-size="10.5">Auto-updated via GitHub Actions • {updated_str}</text>'
+    )
+    lines.append("</svg>")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     os.makedirs("assets", exist_ok=True)
     user = fetch_user(USERNAME)
     repos = fetch_repos(USERNAME)
+    total_year, days = fetch_contributions(USERNAME)
 
     with open(STAR_OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(build_star_svg(repos, user, USERNAME))
+    with open(ACTIVITY_OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(build_activity_svg(total_year, days, USERNAME))
 
-    print(f"Generated {STAR_OUTPUT_PATH} ({len(repos)} repos)")
+    print(f"Generated {STAR_OUTPUT_PATH} and {ACTIVITY_OUTPUT_PATH} ({len(repos)} repos, {len(days)} days)")
 
 
 if __name__ == "__main__":
