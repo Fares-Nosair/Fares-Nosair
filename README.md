@@ -62,6 +62,10 @@
 
 <div align="center">
 
+<img src="./assets/star-chart.svg" alt="Fares Nosair Repository Star Chart" />
+
+<br/><br/>
+
 <img src="https://streak-stats.demolab.com/?user=Fares-Nosair&theme=tokyonight&hide_border=true" alt="Fares Nosair GitHub Streak" />
 
 <br/><br/>

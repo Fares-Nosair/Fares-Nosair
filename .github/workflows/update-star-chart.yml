@@ -1,0 +1,44 @@
+name: Update Repository Star Chart
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/scripts/generate_star_chart.py"
+      - ".github/workflows/update-star-chart.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-star-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate star chart SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python .github/scripts/generate_star_chart.py
+
+      - name: Commit and push updated chart
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/star-chart.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update repository star chart"
+            git push
+          else
+            echo "No star chart changes to commit."
+          fi
