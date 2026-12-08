@@ -73,10 +73,6 @@
 
 <br/><br/>
 
-<img src="./assets/lang-chart.svg" alt="Fares Nosair Most Used Languages" />
-
-<br/><br/>
-
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=Fares-Nosair&bg_color=0d1117&color=38bdf8&line=818cf8&point=f0f6fc&area=true&hide_border=true" alt="Fares Nosair Commit Activity Graph" />
 
 <br/><br/>

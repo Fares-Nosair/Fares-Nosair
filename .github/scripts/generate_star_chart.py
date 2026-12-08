@@ -246,14 +246,11 @@ def main() -> None:
     os.makedirs("assets", exist_ok=True)
     user = fetch_user(USERNAME)
     repos = fetch_repos(USERNAME)
-    lang_totals = fetch_language_totals(repos)
 
     with open(STAR_OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(build_star_svg(repos, user, USERNAME))
-    with open(LANG_OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(build_lang_svg(lang_totals, USERNAME))
 
-    print(f"Generated {STAR_OUTPUT_PATH} and {LANG_OUTPUT_PATH} ({len(repos)} repos)")
+    print(f"Generated {STAR_OUTPUT_PATH} ({len(repos)} repos)")
 
 
 if __name__ == "__main__":
