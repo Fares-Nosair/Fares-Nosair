@@ -1,37 +1,42 @@
 <div align="center">
 
-# Hi, I'm Fares Nosair 👋
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=38BDF8&center=true&vCenter=true&width=780&lines=Hi+there%2C+I'm+Fares+Nosair;AI+Engineer+%7C+Data+Analyst;Data+Science+%40+Menoufia+National+University;Python+%E2%80%A2+SQL+%E2%80%A2+Power+BI+%E2%80%A2+Tableau+%E2%80%A2+JavaScript" alt="Fares Nosair Typing Banner" />
 
-**AI Engineer | Data Analyst** · Egypt
+<br/>
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Fares_Nosair-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fares-nosair/)
 [![Email](https://img.shields.io/badge/Email-faresnoser92%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:faresnoser92@gmail.com)
+![Profile Views](https://komarev.com/ghpvc/?username=Fares-Nosair&color=0ea5e9&style=for-the-badge&label=VIEWS)
 
 </div>
 
 ---
 
-### 🚀 About Me
+### 👨‍💻 About Me
 
-I'm a **Data Science** student at **Menoufia National University** passionate about turning raw data into clear, actionable insights and building practical AI & automation tools.
-
-- 📊 **Data & BI:** Building dashboards, KPIs, and analytical workflows with **Python, SQL, Power BI, Tableau, and Excel**
-- 🤖 **AI & Tooling:** Exploring **Machine Learning, Deep Learning**, and building developer tools for AI coding workflows
-- 🤝 **Open to:** Collaborating on data-driven projects, AI engineering, and data analytics opportunities
+- 🎓 **Data Science** student at **Menoufia National University (MNU)**, Egypt
+- 📊 Specializing in **Data Analysis & Business Intelligence**, turning raw datasets into clear insights, KPIs, and interactive dashboards (**Python, SQL, Power BI, Tableau, Excel**)
+- 🤖 Building hands-on skills in **Machine Learning & Deep Learning**, alongside practical **AI developer tooling** and automation scripts
+- 🏅 Completed intensive training programs at **NTI (Advanced Data Analysis)** and **ITI (Business Intelligence)**
+- 🚀 Passionate about solving real-world problems with data-driven & AI-powered solutions — open to **collaborations, internships, and data/AI opportunities**
 
 ---
 
-### 🛠️ Tech Stack & Skills
+### 🛠️ Tech Stack
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![Tableau](https://img.shields.io/badge/Tableau-E97627?style=flat-square&logo=tableau&logoColor=white)
-![Excel](https://img.shields.io/badge/Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
+<div align="center">
 
-- **Core Strengths:** Statistical Hypothesis Testing · Data Warehousing · KPIs & Dashboards · Object-Oriented Programming (OOP) · Data Ethics
-- **Languages:** Arabic (Native) · English (Full Professional)
+**Data Analytics & Business Intelligence**  
+![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![Tableau](https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+
+<br/>
+
+**Languages, AI & Development Tools**  
+<img src="https://skillicons.dev/icons?i=py,js,postgres,mysql,vscode,git,github" alt="Tech Stack Icons" />
+
+</div>
 
 ---
 
@@ -39,25 +44,43 @@ I'm a **Data Science** student at **Menoufia National University** passionate ab
 
 | Project | Description | Stack |
 | :--- | :--- | :--- |
-| [**opencode-agentrouter-support**](https://github.com/Fares-Nosair/opencode-agentrouter-support) | Plugin to use AgentRouter models seamlessly in OpenCode (`32★`) | JavaScript |
+| [**opencode-agentrouter-support**](https://github.com/Fares-Nosair/opencode-agentrouter-support) | Use AgentRouter models seamlessly in OpenCode (`32★`) | JavaScript |
 | [**opencode-model-manager**](https://github.com/Fares-Nosair/opencode-model-manager) | Local Windows dashboard to add OpenCode providers and register models directly | JavaScript |
 | [**color-trigger**](https://github.com/Fares-Nosair/color-trigger) | Color-based screen detection and automation tool with real-time debug visualization | Python |
 
 ---
 
-### 💼 Experience & Training
+### 💼 Experience & Certifications
 
 - **Advanced Data Analysis Trainee** — *National Telecommunication Institute (NTI)* `(May 2025 – Jul 2025)`
-  - Cleaned, visualized, and interpreted datasets using Python, Power BI, Tableau, and Excel.
 - **Business Intelligence Trainee** — *Information Technology Institute (ITI)* `(Apr 2025 – Jul 2025)`
-  - Studied data warehousing, KPIs, and BI reporting; built dashboards and business solutions using Power BI, SQL, and Excel.
+- **Certifications:** Databases and SQL for Data Science with Python · Business Intelligence Development · Advanced Data Analytics · Getting Started with Deep Learning · Data Analysis with Python
 
 ---
 
-### 📜 Certifications
+### 📊 GitHub Stats & Contribution Activity
 
-- Databases and SQL for Data Science with Python
-- Business Intelligence Development
-- Advanced Data Analytics
-- Getting Started with Deep Learning
-- Data Analysis with Python
+<div align="center">
+
+<img src="https://streak-stats.demolab.com/?user=Fares-Nosair&theme=tokyonight&hide_border=true" alt="Fares Nosair GitHub Streak" />
+
+<br/><br/>
+
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Fares-Nosair&theme=tokyonight" alt="Fares Nosair Contribution Graph & Profile Summary" />
+
+</div>
+
+---
+
+### 🤝 Let's Connect
+
+<div align="center">
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect_with_Me-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/fares-nosair/)
+[![Email](https://img.shields.io/badge/Email-faresnoser92%40gmail.com-0ea5e9?style=for-the-badge&logo=gmail&logoColor=white)](mailto:faresnoser92@gmail.com)
+
+<br/><br/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:0369a1,100:38bdf8&height=135&section=footer&text=Thank%20You%20For%20Visiting!&fontSize=30&fontColor=ffffff&fontAlignY=68&desc=Data%20Analytics%20%E2%80%A2%20Business%20Intelligence%20%E2%80%A2%20AI%20Engineering&descSize=14&descAlignY=86&animation=fadeIn" width="100%" alt="Thank You For Visiting Banner" />
+
+</div>
